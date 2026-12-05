@@ -38,3 +38,7 @@ dataset_etudiants/
 # Cache Python
 __pycache__/
 *.pyc
+
+# Résultats et fichiers dérivés des données
+/artifacts/
+/experiments/results*/
