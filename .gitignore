@@ -29,4 +29,12 @@ artifacts/experiments/
 *.log
 .DS_Store
 Thumbs.db
+# Environnement Python
+.venv311/
 
+# Dataset
+dataset_etudiants/
+
+# Cache Python
+__pycache__/
+*.pyc
