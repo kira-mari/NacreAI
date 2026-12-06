@@ -256,7 +256,7 @@ def calculer_poids_individus(df_train):
             1.0 / (nombre_images * nombre_individus)
         )
 
-    return np.asarray(poids, dtype=float)
+    return np.asarray(poids, dtype=float) / np.mean(poids)
 
 
 def entrainer_modele(X_train, y_train, poids, seed=42):
@@ -540,6 +540,17 @@ def sauvegarder_modele(X, df, configuration, dossier_sortie, processor):
     }
 
     chemin = dossier_sortie / f"modele_micro_{configuration}.joblib"
+    Xs = scaler.transform(X)
+    centres = np.stack([Xs[y == c].mean(axis=0) for c in classifier.classes_])
+    dist = np.linalg.norm(Xs[:, None, :] - centres[None, :, :], axis=2).min(axis=1)
+    modele["hors_domaine"] = {"centres": centres, "seuil_distance": float(np.quantile(dist, 0.99))}
+    ids = df["id_individu"].to_numpy()
+    uniques = list(np.unique(ids))
+    modele["voisins"] = {
+        "ids": [str(i) for i in uniques],
+        "classes": [str(df.loc[ids == i, "classe"].iloc[0]) for i in uniques],
+        "vecteurs": np.stack([Xs[ids == i].mean(axis=0) for i in uniques]),
+    }
     joblib.dump(modele, chemin)
 
     print(f"Modèle sauvegardé : {chemin}")
