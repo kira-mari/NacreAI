@@ -3,7 +3,7 @@
 # - versions figées : installation depuis requirements.lock (build reproductible)
 # - utilisateur non-root, même UID que l'hôte pour écrire dans outputs/ et notebooks/
 # - aucune donnée du challenge copiée (voir .dockerignore)
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 ARG APP_UID=1000
 ARG APP_GID=1000
